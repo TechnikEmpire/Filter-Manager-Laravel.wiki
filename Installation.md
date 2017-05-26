@@ -15,7 +15,7 @@ The manager app allows for the upload and configuration of Apache OpenNLP Natura
 
 ### Not Covered Here  
 ---
-In this article, we will not cover the configuration of your web server. For ease of use, it is recommended that you use Apache2, as there are `.htaccess` files created to auto configure PHP with optimal settings for this application. The only thing I will say, is that you should ensure that whatever URI you assign as the base location for this application, should be linked to the `CitadelManager/public` directory. This is simply following the Laravel Way™ for server structure. It should be the only directory exposed to the public.
+In this article, we will not cover the configuration of your web server. For ease of use, it is recommended that you use Apache2, as there are `.htaccess` files created to auto configure PHP with optimal settings for this application. The only thing I will say, is that you should ensure that whatever URL you assign as the base location for this application, should be linked to the `CitadelManager/public` directory. This is simply following the Laravel Way™ for server structure. It should be the only directory exposed to the public.
 
 #### Special Note For Localhost dev  
 If you leave the APP_URL, SESSION_DOMAIN and DOMAIN keys as their default value (covered below), just add an entry to your local hosts file for `larave.app`, like so on Windows:
