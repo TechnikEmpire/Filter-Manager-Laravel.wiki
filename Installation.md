@@ -37,7 +37,7 @@ Once this process completes, you'll want to copy the included `.env.example` fil
 
 `cp .env.example .env`
 
-Next, you'll want to generate a new APP key. From within the same directory, run:  
+Next, you'll want to generate a new app key. From within the same directory, run:  
 
 `php artisan key:generate`
 
