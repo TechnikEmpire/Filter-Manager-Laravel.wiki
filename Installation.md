@@ -5,10 +5,13 @@ In this article, we're going to go through a step-by-step process to get the web
  - PHP >= 7.0.*
  - PHP 7 ZIP package. Something like `php7.0-zip`
  - MySQL compatible backend for PHP, such as MySQL or MariaDB.
+ - Java JDK/JRE 8 or later, or compatible (openJDK, etc).
 
 Some features that are specific to PHP7 are used, hence the requirement for 7.0 or greater. User data payloads are generated and packed into `.zip` files, hence the php 7 zip extension so we have the `ZipArchive` class available to use. 
 
 As far as MySQL, while Laravel does support several DB drivers, it doesn't provide a driver agnostic method to specify `MEDIUMBLOB` or `LARGEBLOB` database columns. `MEDIUMBLOB` is required by this application. As such, we had to write some MySQL specific raw queries to alter tables after creation.
+
+The manager app allows for the upload and configuration of Apache OpenNLP Natural Language Processing models (doccat models specifically). Specific categories from the uploaded model can be assigned to a group. As such, Java is required so that the application can execute a bundled JAR needed to extract category names from uploaded models.
 
 ### Not Covered Here  
 ---
