@@ -60,3 +60,15 @@ You should be greeted with a three stage installation process where you are free
 After saving the .env file with your proper settings, go ahead and "next" all the way through until the install is complete. The installer will notify you if any other prerequisites are missing, or if folder permissions are incorrect.
 
 Once the installer is finished, you will be redirected to the login page. Sign in with the admin credentials you set in your ENV file.
+
+### Closing Notes  
+---
+If you do not configure the first admin account via the .ENV variables when using the installer interface, an admin account will be generated automatically from random strings. However, since you used the installer UI, you will not have seen the output of this action. If you missed this step, but don't want to re-run through installer process, you can run the following command from with the `CitadelManager` directory:
+
+`php artisan migrate:refresh --seed`
+
+**This will drop all of the database tables** and re-seed them, and the generated admin account credentials will be printed to the console. You **must** change these after your first login. Notice again, **this will drop all of the database tables**. It is recommended that you instead take advantage of the .ENV vars during the visual installer process.
+
+If you are messing about with running migrations and re-seeding, etc, especially after you've had a session, you should generally run the cache clear command. 
+
+`php artisan cache:clear`
