@@ -1,0 +1,59 @@
+In this article, we're going to go through a step-by-step process to get the web application installed and configured correctly on your server.
+
+### Prerequisites 
+---
+ - PHP >= 7.0.*
+ - PHP 7 ZIP package. Something like `php7.0-zip`
+ - MySQL compatible backend for PHP, such as MySQL or MariaDB.
+
+Some features that are specific to PHP7 are used, hence the requirement for 7.0 or greater. User data payloads are generated and packed into `.zip` files, hence the php 7 zip extension so we have the `ZipArchive` class available to use. 
+
+As far as MySQL, while Laravel does support several DB drivers, it doesn't provide a driver agnostic method to specify `MEDIUMBLOB` or `LARGEBLOB` database columns. `MEDIUMBLOB` is required by this application. As such, we had to write some MySQL specific raw queries to alter tables after creation.
+
+### Not Covered Here  
+---
+In this article, we will not cover the configuration of your web server. For ease of use, it is recommended that you use Apache2, as there are `.htaccess` files created to auto configure PHP with optimal settings for this application. The only thing I will say, is that you should ensure that whatever URI you assign as the base location for this application, should be linked to the `CitadelManager/public` directory. This is simply following the Laravel Way™ for server structure. It should be the only directory exposed to the public.
+
+#### Special Note For Localhost dev  
+If you leave the APP_URL, SESSION_DOMAIN and DOMAIN keys as their default value (covered below), just add an entry to your local hosts file for `larave.app`, like so on Windows:
+
+`127.0.0.1 laravel.app`
+
+Then use `http://laravel.app` to test/build. You'll avoid a lot of hard to debug issues, especially if you use Chrome.
+
+### Running The Install
+---
+
+First, set up a new, blank MySQL database and add a user with rights to that database. Remember the DB name, user and password for later on.
+
+Next, pull down the missing dependencies linked in to the project via Composer. In the `CitadelManager` directory, run:  
+
+`composer install`
+
+Once this process completes, you'll want to copy the included `.env.example` file to `.env` in the same directory, like so:
+
+`cp .env.example .env`
+
+Next, you'll want to generate a new APP key. From within the same directory, run:  
+
+`php artisan key:generate`
+
+Once the key generation is complete, you can go ahead and navigate in a browser of your choice to the URL which points to the app, pointing to the resource `install`. For the purposes of this article, we'll pretend your URL is `http://laravel.app`, so given that, you'll want to navigate to `http://laravel.app/install`.
+
+You should be greeted with a three stage installation process where you are free to configure your new app installation. Click next until you get to the `Environment Settings` step. Here, there are a few things you're going to want and need to set or change.
+
+ - `APP_NAME=Citadel` // The name of your app.
+ - `APP_URL=http://laravel.app` // Set this to the correct URL.
+ - `APPSESSION_DOMAIN=.laravel.app` // Set this to your real domain.
+ - `DOMAIN=.laravel.app` // Set this to your real domain.
+ - `ADMIN_NAME=` // Set this to your real name.
+ - `ADMIN_EMAIL=` // Set this to your email address.
+ - `ADMIN_PASSWORD=` // Set this to your desired password.
+ - `SESSION_SECURE_COOKIE=false` // Set this to true if you're enforcing HTTPS, which you should be.
+ - `DB_*` // Set all of the DB variables correctly. Use the DB name, user and password you set up earlier.
+
+# CLICK THE 'SAVE .ENV' BUTTON!!!
+
+After saving the .env file with your proper settings, go ahead and "next" all the way through until the install is complete. The installer will notify you if any other prerequisites are missing, or if folder permissions are incorrect.
+
+Once the installer is finished, you will be redirected to the login page. Sign in with the admin credentials you set in your ENV file.
