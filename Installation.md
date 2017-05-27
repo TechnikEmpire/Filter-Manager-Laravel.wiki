@@ -44,7 +44,7 @@ Next, you'll want to generate a new app key. From within the same directory, run
 Before starting the guided installation process, you should manually edit the the `.env` and set the following values correctly:
 
  - `APP_URL=http://laravel.app` // Set this to the correct URL.
- - `APPSESSION_DOMAIN=.laravel.app` // Set this to your real domain.
+ - `SESSION_DOMAIN=.laravel.app` // Set this to your real domain.
  - `DOMAIN=.laravel.app` // Set this to your real domain.
 
 If you don't, you'll get a csfr token mismatch exception when you try to update your `.env` file from the guided installer.
