@@ -41,14 +41,30 @@ Next, you'll want to generate a new app key. From within the same directory, run
 
 `php artisan key:generate`
 
-Once the key generation is complete, you can go ahead and navigate in a browser of your choice to the URL which points to the app, pointing to the resource `install`. For the purposes of this article, we'll pretend your URL is `http://laravel.app`, so given that, you'll want to navigate to `http://laravel.app/install`.
+Before starting the guided installation process, you should manually edit the the `.env` and set the following values correctly:
+
+ - `APP_URL=http://laravel.app` // Set this to the correct URL.
+ - `APPSESSION_DOMAIN=.laravel.app` // Set this to your real domain.
+ - `DOMAIN=.laravel.app` // Set this to your real domain.
+
+If you don't, you'll get a csfr token mismatch exception when you try to update your `.env` file from the guided installer.
+
+Ensure your server has write permissions for `CitadelManager/storage` and `CitadelManager/boostrap/cache`. Lastly, ensure it can write to your `.env` file.
+
+Example:
+```bash
+chmod 775 resources/
+chmod 775 app
+chmod 775 bootstrap/cache/
+chmod 775 storage/
+chmod 775 .env
+```
+
+Now, you can go ahead and navigate in a browser of your choice to the URL which points to the app, pointing to the resource `install`. For the purposes of this article, we'll pretend your URL is `http://laravel.app`, so given that, you'll want to navigate to `http://laravel.app/install`.
 
 You should be greeted with a three stage installation process where you are free to configure your new app installation. Click next until you get to the `Environment Settings` step. Here, there are a few things you're going to want and need to set or change.
 
  - `APP_NAME=Citadel` // The name of your app.
- - `APP_URL=http://laravel.app` // Set this to the correct URL.
- - `APPSESSION_DOMAIN=.laravel.app` // Set this to your real domain.
- - `DOMAIN=.laravel.app` // Set this to your real domain.
  - `ADMIN_NAME=` // Set this to your real name.
  - `ADMIN_EMAIL=` // Set this to your email address.
  - `ADMIN_PASSWORD=` // Set this to your desired password.
